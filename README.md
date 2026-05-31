@@ -123,6 +123,89 @@ npm run build
 # 参见文档 deployment.md
 ```
 
+## 🐳 Docker 部署（推荐）
+
+### 方式一：宝塔面板 + Docker（推荐国内用户）
+
+1. **安装 Docker** → 宝塔面板 → 软件商店 → 搜索安装 Docker
+
+2. **克隆并部署**：
+```bash
+cd /www/wwwroot
+git clone https://github.com/simtalk/xfs2.git
+cd xfs2
+chmod +x deploy-bt.sh
+./deploy-bt.sh
+```
+
+3. **创建数据库** → 宝塔面板 → 数据库 → 创建 `xhs_tracer`
+
+4. **配置并迁移**：
+   ```bash
+   # 修改 .env 数据库配置
+   vi .env
+   
+   # 执行数据库迁移
+   php artisan migrate
+   ```
+
+### 方式二：纯 Docker 部署
+
+```bash
+cd /path/to/xfs2
+chmod +x deploy.sh
+./deploy.sh
+```
+
+### 方式三：docker-compose 手动部署
+
+```bash
+cd /path/to/xfs2
+
+# 启动所有服务
+docker-compose up -d --build
+
+# 查看日志
+docker-compose logs -f app
+
+# 进入容器
+docker exec -it xhs-tracer-app bash
+```
+
+访问地址：**http://服务器IP:8080**
+
+### Docker 环境变量说明
+
+| 变量 | 默认值 | 说明 |
+|------|--------|------|
+| `DB_HOST` | xhs-mysql | MySQL 主机 |
+| `DB_DATABASE` | xhs_tracer | 数据库名 |
+| `DB_USERNAME` | xhs_user | 数据库用户名 |
+| `DB_PASSWORD` | xhs_password | 数据库密码 |
+| `REDIS_HOST` | xhs-redis | Redis 主机 |
+
+### Docker 常用命令
+
+```bash
+# 启动服务
+docker-compose up -d
+
+# 停止服务
+docker-compose down
+
+# 重启服务
+docker-compose restart
+
+# 重新构建
+docker-compose up -d --build
+
+# 查看容器状态
+docker-compose ps
+
+# 查看日志
+docker-compose logs -f [app|mysql|redis]
+```
+
 ## 📖 使用流程指南
 
 1. **配置环境**：首次使用，请进入"系统设置"页面，确认数据库路径、日志目录。
